@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg-page: #f4f7fb;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-panel: rgba(255, 255, 255, 0.9);
+  --bg-subpanel: #f8fafc;
+  --bg-input: #ffffff;
+  --bg-code: #0f172a;
+  --border-panel: rgba(15, 23, 42, 0.1);
+  --border-input: rgba(15, 23, 42, 0.15);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-page: #060a13;
+  --bg-header: rgba(6, 10, 19, 0.86);
+  --bg-panel: rgba(15, 23, 42, 0.72);
+  --bg-subpanel: rgba(2, 6, 23, 0.65);
+  --bg-input: rgba(2, 6, 23, 0.8);
+  --bg-code: #020617;
+  --border-panel: rgba(148, 163, 184, 0.16);
+  --border-input: rgba(148, 163, 184, 0.22);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-display,
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* UI/UX Pro Max: Accessible focus rings & pointer affordances */
+button,
+a,
+[role="button"],
+input[type="checkbox"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.glass-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-panel);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -18px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.studio-3d-box {
+  box-shadow: 0 22px 50px -20px rgba(6, 182, 212, 0.14);
+}
+
+.sub-panel {
+  background: var(--bg-subpanel);
+  border: 1px solid var(--border-panel);
+}
+
+.theme-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-input);
+  color: var(--text-primary);
+}
+
+.tour-highlight {
+  position: relative;
+  z-index: 45 !important;
+  box-shadow: 0 0 0 3px #06b6d4, 0 0 28px rgba(6, 182, 212, 0.45) !important;
+  border-radius: 14px;
+  transition: box-shadow 0.25s ease;
+}
